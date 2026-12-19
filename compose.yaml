@@ -32,8 +32,8 @@ services:
     volumes:
       - ./mysql-data:/var/lib/mysql
       - type: bind
-        source: ./hsdb.sql
-        target: /docker-entrypoint-initdb.d/01-hsdb.sql
+        source: ./hardsetsDB.sql
+        target: /docker-entrypoint-initdb.d/01-hardsetsDB.sql
         read_only: true
         bind:
           create_host_path: false

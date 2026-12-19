@@ -75,7 +75,7 @@ Use these versions to reproduce the working local Docker setup. Docker provides 
 
 ## Run Hardsets locally with Docker
 
-Start Docker Desktop in Linux container mode. Keep `.env` and `hsdb.sql` beside `compose.yaml`, then run from this directory:
+Start Docker Desktop in Linux container mode. Keep `.env` and `hardsetsDB.sql` beside `compose.yaml`, then run from this directory:
 
 ```powershell
 docker compose up -d --build
@@ -92,7 +92,7 @@ To change the Windows port, edit `MYSQL_HOST_PORT` and run `docker compose up -d
 
 - Stop: `docker compose down`. Start again: `docker compose up -d`. Rebuild after code changes with `docker compose up -d --build`.
 - MySQL stores its live files in the Git-ignored `./mysql-data/` folder on Windows. Removing containers or running `docker compose down -v` does not delete this folder.
-- An empty folder initializes from `hsdb.sql`, not from any previous Docker volume. Existing volume data is not migrated automatically. Keep `DB_DATABASE=hardsets` to match the dump. Changing the password in `.env` alone does not update an existing MySQL user.
+- An empty folder initializes from `hardsetsDB.sql`, not from any previous Docker volume. Existing volume data is not migrated automatically. Keep `DB_DATABASE=hardsets` to match the dump. Changing the password in `.env` alone does not update an existing MySQL user.
 - Keep the Git-ignored `.env` private and backed up. It contains the Laravel and JWT keys. The app runs `php artisan cache-hardsets` on startup. Email goes to the Laravel log.
 
 ## Custom Notes
@@ -107,7 +107,7 @@ See readme_pic1.jpg for files you need create when adding a new element.
 When add new route in api.php, you need make the permission for it also in db, and assign the new permission to a role. Then you have to 
 php artisan cache:clear
 
-On first initialization, MySQL runs `hsdb.sql` followed by `after-import.sql` so new exercise IDs start at 1000.
+On first initialization, MySQL runs `hardsetsDB.sql` followed by `after-import.sql` so new exercise IDs start at 1000.
 For a database initialized before this change, run `after-import.sql` once in your MySQL client. Restarting containers will not run it again.
 
 Do note the model boot functions in AppServiceProvider
