@@ -1,0 +1,2 @@
+USE hardsets;
+ALTER TABLE exercises AUTO_INCREMENT=1000;

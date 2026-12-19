@@ -94,8 +94,8 @@ See readme_pic1.jpg for files you need create when adding a new element.
 When add new route in api.php, you need make the permission for it also in db, and assign the new permission to a role. Then you have to 
 php artisan cache:clear
 
-Below has been run on the DB. So any other custom user exercises will start from id 1000 onwards
-ALTER TABLE exercises AUTO_INCREMENT=1000;
+On first initialization, MySQL runs `hsdb.sql` followed by `after-import.sql` so new exercise IDs start at 1000.
+For a database initialized before this change, run `after-import.sql` once in your MySQL client. Restarting containers will not run it again.
 
 Do note the model boot functions in AppServiceProvider
 

@@ -31,7 +31,13 @@ services:
       - ./mysql-data:/var/lib/mysql
       - type: bind
         source: ./hsdb.sql
-        target: /docker-entrypoint-initdb.d/hsdb.sql
+        target: /docker-entrypoint-initdb.d/01-hsdb.sql
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./after-import.sql
+        target: /docker-entrypoint-initdb.d/02-after-import.sql
         read_only: true
         bind:
           create_host_path: false
