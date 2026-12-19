@@ -1,4 +1,4 @@
-FROM php:7.4.33-cli-alpine AS dependencies
+FROM php:7.2.34-cli-alpine AS dependencies
 WORKDIR /build
 RUN apk add --no-cache unzip \
     && curl -fsSL https://getcomposer.org/download/1.10.14/composer.phar -o /usr/local/bin/composer \
@@ -8,7 +8,7 @@ RUN apk add --no-cache unzip \
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-plugins --no-scripts --no-autoloader --prefer-dist --no-interaction
 
-FROM php:7.4.33-apache-bullseye
+FROM php:7.2.34-apache
 
 RUN docker-php-ext-install pdo_mysql bcmath \
     && a2enmod rewrite \
