@@ -59,6 +59,20 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
+## Known-working software versions for Hardsets
+
+Use these versions to reproduce the working local Docker setup. Docker provides them; you don't need to install them separately on Windows.
+
+| Software | Version | Configuration |
+| --- | --- | --- |
+| PHP | 7.2.34 | Apache runtime and CLI build stage |
+| MySQL | 8.0.33 | Use `mysql_native_password` for compatibility with PHP 7.2 |
+| Redis | 8.4 | Docker image: `redis:8.4-bookworm` |
+| Laravel | 5.7.13 | Locked in `composer.lock` |
+| Composer | 1.10.14 | Docker verifies the SHA-256 checksum and installs dependencies from `composer.lock` |
+
+**Local use only:** PHP 7.2 and Laravel 5.7 are no longer supported.
+
 ## Run Hardsets locally with Docker
 
 Start Docker Desktop in Linux container mode. Keep `.env` and `hsdb.sql` beside `compose.yaml`, then run from this directory:
@@ -80,7 +94,6 @@ To change the Windows port, edit `MYSQL_HOST_PORT` and run `docker compose up -d
 - MySQL stores its live files in the Git-ignored `./mysql-data/` folder on Windows. Removing containers or running `docker compose down -v` does not delete this folder.
 - An empty folder initializes from `hsdb.sql`, not from any previous Docker volume. Existing volume data is not migrated automatically. Keep `DB_DATABASE=hardsets` to match the dump. Changing the password in `.env` alone does not update an existing MySQL user.
 - Keep the Git-ignored `.env` private and backed up. It contains the Laravel and JWT keys. The app runs `php artisan cache-hardsets` on startup. Email goes to the Laravel log.
-- Local use only: Laravel 5.7 and PHP 7.4 are unsupported. Docker verifies Composer 1.10.14 by SHA-256 and installs dependencies from the existing `composer.lock`.
 
 ## Custom Notes
 Use Composer 1.10.14
